@@ -17,7 +17,12 @@
       --ok: #34d399;
       --err: #f87171;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -29,6 +34,7 @@
       justify-content: center;
       padding: 18px;
     }
+
     .card {
       width: 100%;
       max-width: 440px;
@@ -38,6 +44,7 @@
       padding: 28px 22px 26px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
     }
+
     .brand {
       text-align: center;
       font-size: 34px;
@@ -45,13 +52,18 @@
       letter-spacing: -0.5px;
       margin: 0 0 6px;
     }
-    .brand span { color: var(--red); }
+
+    .brand span {
+      color: var(--red);
+    }
+
     .subtitle {
       text-align: center;
       color: var(--muted);
       font-size: 14px;
       margin: 0 0 22px;
     }
+
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -61,6 +73,7 @@
       border-radius: 14px;
       margin-bottom: 18px;
     }
+
     .tab-btn {
       border: none;
       background: transparent;
@@ -72,11 +85,16 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
+
     .tab-btn.active {
       background: var(--red);
       color: #ffffff;
     }
-    .field { margin-bottom: 15px; }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
     .field label {
       display: block;
       font-size: 13px;
@@ -84,6 +102,7 @@
       margin-bottom: 7px;
       font-weight: 500;
     }
+
     .input-wrap {
       display: flex;
       align-items: center;
@@ -94,9 +113,11 @@
       padding: 4px 8px 4px 12px;
       transition: border-color 0.2s;
     }
+
     .input-wrap:focus-within {
       border-color: var(--red);
     }
+
     .input-wrap input {
       flex: 1;
       min-width: 0;
@@ -107,7 +128,11 @@
       font-size: 15px;
       padding: 10px 0;
     }
-    .input-wrap input::placeholder { color: #6b7280; }
+
+    .input-wrap input::placeholder {
+      color: #6b7280;
+    }
+
     .icon-btn {
       width: 34px;
       height: 34px;
@@ -122,7 +147,11 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .icon-btn:active { transform: scale(0.94); }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
     .code-box {
       display: flex;
       align-items: center;
@@ -134,12 +163,14 @@
       padding: 10px 14px;
       margin-bottom: 18px;
     }
+
     .code-box span {
       font-size: 12px;
       color: var(--muted);
       font-weight: 600;
       text-transform: uppercase;
     }
+
     .code-box input {
       width: 120px;
       text-align: center;
@@ -153,6 +184,7 @@
       padding: 6px;
       outline: none;
     }
+
     .submit-btn {
       width: 100%;
       margin-top: 8px;
@@ -167,8 +199,17 @@
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
     }
-    .submit-btn:active { transform: scale(0.985); background: var(--red-hover); }
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .submit-btn:active {
+      transform: scale(0.985);
+      background: var(--red-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .status {
       margin-top: 14px;
       text-align: center;
@@ -176,9 +217,19 @@
       font-weight: 600;
       min-height: 20px;
     }
-    .status.ok { color: var(--ok); }
-    .status.err { color: var(--err); }
-    .hidden { display: none; }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    .status.err {
+      color: var(--err);
+    }
+
+    .hidden {
+      display: none;
+    }
+
     .footer {
       margin-top: 18px;
       text-align: center;
@@ -187,6 +238,7 @@
     }
   </style>
 </head>
+
 <body>
   <main class="card">
     <h1 class="brand">Hi <span>TV</span></h1>
@@ -194,19 +246,54 @@
 
     <div class="code-box">
       <span>Código na TV Roku</span>
-      <input id="tvCode" type="text" maxlength="6" inputmode="numeric" placeholder="000000" />
+      <input
+        id="tvCode"
+        type="text"
+        maxlength="6"
+        inputmode="numeric"
+        placeholder="000000"
+      />
     </div>
 
     <div class="tabs">
-      <button type="button" id="tabM3U" class="tab-btn active" onclick="setMode('m3u')">Link M3U / Xtream</button>
-      <button type="button" id="tabXtream" class="tab-btn" onclick="setMode('xtream')">Xtream (Usuário/Senha)</button>
+      <button
+        type="button"
+        id="tabM3U"
+        class="tab-btn active"
+        onclick="setMode('m3u')"
+      >
+        Link M3U / Xtream
+      </button>
+
+      <button
+        type="button"
+        id="tabXtream"
+        class="tab-btn"
+        onclick="setMode('xtream')"
+      >
+        Xtream (Usuário/Senha)
+      </button>
     </div>
 
     <div class="field">
       <label for="listName">Nome da Lista</label>
+
       <div class="input-wrap">
-        <input id="listName" type="text" value="Tv" placeholder="Ex: Sala, Casa, Lista 2" />
-        <button type="button" class="icon-btn" onclick="clearField('listName')" title="Limpar">✕</button>
+        <input
+          id="listName"
+          type="text"
+          value="Tv"
+          placeholder="Ex: Sala, Casa, Lista 2"
+        />
+
+        <button
+          type="button"
+          class="icon-btn"
+          onclick="clearField('listName')"
+          title="Limpar"
+        >
+          ✕
+        </button>
       </div>
     </div>
 
@@ -214,10 +301,32 @@
     <div id="m3uFields">
       <div class="field">
         <label for="mainUrl">Link M3U / Xtream (Principal) *</label>
+
         <div class="input-wrap">
-          <input id="mainUrl" type="url" placeholder="http://servidor.com/get.php?username=..." />
-          <button type="button" class="icon-btn" onclick="pasteField('mainUrl')" title="Colar">📋</button>
-          <button type="button" class="icon-btn" onclick="clearField('mainUrl')" title="Limpar">✕</button>
+          <input
+            id="mainUrl"
+            type="url"
+            value="http://assist.new21vod.xyz/get.php?username=42467248&password=88804543&type=m3u_plus"
+            placeholder="http://servidor.com/get.php?username=..."
+          />
+
+          <button
+            type="button"
+            class="icon-btn"
+            onclick="pasteField('mainUrl')"
+            title="Colar"
+          >
+            📋
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            onclick="clearField('mainUrl')"
+            title="Limpar"
+          >
+            ✕
+          </button>
         </div>
       </div>
     </div>
@@ -226,119 +335,297 @@
     <div id="xtreamFields" class="hidden">
       <div class="field">
         <label for="xtHost">Servidor (Host) *</label>
+
         <div class="input-wrap">
-          <input id="xtHost" type="url" placeholder="http://servidor.com:8080" />
-          <button type="button" class="icon-btn" onclick="pasteField('xtHost')" title="Colar">📋</button>
-          <button type="button" class="icon-btn" onclick="clearField('xtHost')" title="Limpar">✕</button>
+          <input
+            id="xtHost"
+            type="url"
+            placeholder="http://servidor.com:8080"
+          />
+
+          <button
+            type="button"
+            class="icon-btn"
+            onclick="pasteField('xtHost')"
+            title="Colar"
+          >
+            📋
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            onclick="clearField('xtHost')"
+            title="Limpar"
+          >
+            ✕
+          </button>
         </div>
       </div>
+
       <div class="field">
         <label for="xtUser">Usuário *</label>
+
         <div class="input-wrap">
-          <input id="xtUser" type="text" placeholder="Seu usuário" />
-          <button type="button" class="icon-btn" onclick="clearField('xtUser')" title="Limpar">✕</button>
+          <input
+            id="xtUser"
+            type="text"
+            placeholder="Seu usuário"
+          />
+
+          <button
+            type="button"
+            class="icon-btn"
+            onclick="clearField('xtUser')"
+            title="Limpar"
+          >
+            ✕
+          </button>
         </div>
       </div>
+
       <div class="field">
         <label for="xtPass">Senha *</label>
+
         <div class="input-wrap">
-          <input id="xtPass" type="text" placeholder="Sua senha" />
-          <button type="button" class="icon-btn" onclick="clearField('xtPass')" title="Limpar">✕</button>
+          <input
+            id="xtPass"
+            type="text"
+            placeholder="Sua senha"
+          />
+
+          <button
+            type="button"
+            class="icon-btn"
+            onclick="clearField('xtPass')"
+            title="Limpar"
+          >
+            ✕
+          </button>
         </div>
       </div>
     </div>
 
     <div class="field">
       <label for="epgUrl">Link EPG (Guia de Programação)</label>
+
       <div class="input-wrap">
-        <input id="epgUrl" type="url" placeholder="http://... (Opcional)" />
-        <button type="button" class="icon-btn" onclick="pasteField('epgUrl')" title="Colar">📋</button>
-        <button type="button" class="icon-btn" onclick="clearField('epgUrl')" title="Limpar">✕</button>
+        <input
+          id="epgUrl"
+          type="url"
+          placeholder="http://... (Opcional)"
+        />
+
+        <button
+          type="button"
+          class="icon-btn"
+          onclick="pasteField('epgUrl')"
+          title="Colar"
+        >
+          📋
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          onclick="clearField('epgUrl')"
+          title="Limpar"
+        >
+          ✕
+        </button>
       </div>
     </div>
 
     <div class="field">
       <label for="backupUrl">Link de Backup (Opcional)</label>
+
       <div class="input-wrap">
-        <input id="backupUrl" type="url" placeholder="http://..." />
-        <button type="button" class="icon-btn" onclick="pasteField('backupUrl')" title="Colar">📋</button>
-        <button type="button" class="icon-btn" onclick="clearField('backupUrl')" title="Limpar">✕</button>
+        <input
+          id="backupUrl"
+          type="url"
+          placeholder="http://..."
+        />
+
+        <button
+          type="button"
+          class="icon-btn"
+          onclick="pasteField('backupUrl')"
+          title="Colar"
+        >
+          📋
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          onclick="clearField('backupUrl')"
+          title="Limpar"
+        >
+          ✕
+        </button>
       </div>
     </div>
 
-    <button type="button" id="sendBtn" class="submit-btn" onclick="sendToTv()">ENVIAR PARA A TV</button>
+    <button
+      type="button"
+      id="sendBtn"
+      class="submit-btn"
+      onclick="sendToTv()"
+    >
+      ENVIAR PARA A TV
+    </button>
+
     <div id="statusMsg" class="status"></div>
-    <div class="footer">Hi TV Roku • Pareamento Seguro via Código</div>
+
+    <div class="footer">
+      Hi TV Roku • Pareamento Seguro via Código
+    </div>
   </main>
 
   <script>
     let currentMode = "m3u";
 
-    // Preenche automaticamente o código se vier na URL (?c=123456 ou ?code=123456)
+    // Preenche automaticamente o código se vier na URL:
+    // ?c=123456 ou ?code=123456
     (function initCode() {
       const params = new URLSearchParams(window.location.search);
       const c = params.get("c") || params.get("code") || "";
+
       if (c) {
-        document.getElementById("tvCode").value = c.replace(/[^0-9a-zA-Z]/g, "").slice(0, 6);
+        document.getElementById("tvCode").value =
+          c.replace(/[^0-9a-zA-Z]/g, "").slice(0, 6);
       }
     })();
 
     function setMode(mode) {
       currentMode = mode;
-      document.getElementById("tabM3U").classList.toggle("active", mode === "m3u");
-      document.getElementById("tabXtream").classList.toggle("active", mode === "xtream");
-      document.getElementById("m3uFields").classList.toggle("hidden", mode !== "m3u");
-      document.getElementById("xtreamFields").classList.toggle("hidden", mode !== "xtream");
+
+      document
+        .getElementById("tabM3U")
+        .classList.toggle("active", mode === "m3u");
+
+      document
+        .getElementById("tabXtream")
+        .classList.toggle("active", mode === "xtream");
+
+      document
+        .getElementById("m3uFields")
+        .classList.toggle("hidden", mode !== "m3u");
+
+      document
+        .getElementById("xtreamFields")
+        .classList.toggle("hidden", mode !== "xtream");
     }
 
     function clearField(id) {
       const el = document.getElementById(id);
-      if (el) { el.value = ""; el.focus(); }
+
+      if (el) {
+        el.value = "";
+        el.focus();
+      }
     }
 
     async function pasteField(id) {
       try {
         const text = await navigator.clipboard.readText();
-        if (text) document.getElementById(id).value = text.trim();
+
+        if (text) {
+          document.getElementById(id).value = text.trim();
+        }
       } catch (e) {
-        setStatus("Toque e segure no campo para colar manualmente.", "err");
+        setStatus(
+          "Toque e segure no campo para colar manualmente.",
+          "err"
+        );
       }
     }
 
     function setStatus(msg, cls) {
       const el = document.getElementById("statusMsg");
+
       el.textContent = msg;
       el.className = "status " + (cls || "");
     }
 
     async function sendToTv() {
-      const code = document.getElementById("tvCode").value.trim().toLowerCase();
-      const name = document.getElementById("listName").value.trim() || "Lista Principal";
-      const epg = document.getElementById("epgUrl").value.trim();
-      const backup = document.getElementById("backupUrl").value.trim();
+      const code = document
+        .getElementById("tvCode")
+        .value
+        .trim()
+        .toLowerCase();
+
+      const name =
+        document.getElementById("listName").value.trim() ||
+        "Lista Principal";
+
+      const epg = document
+        .getElementById("epgUrl")
+        .value
+        .trim();
+
+      const backup = document
+        .getElementById("backupUrl")
+        .value
+        .trim();
 
       if (!code || code.length < 4) {
-        setStatus("Digite o código de 6 dígitos exibido na sua TV Roku.", "err");
+        setStatus(
+          "Digite o código de 6 dígitos exibido na sua TV Roku.",
+          "err"
+        );
+
         document.getElementById("tvCode").focus();
         return;
       }
 
-      let payload = { name, epg, backup };
+      let payload = {
+        name: name,
+        epg: epg,
+        backup: backup
+      };
+
       if (currentMode === "m3u") {
-        const url = document.getElementById("mainUrl").value.trim();
+        const url = document
+          .getElementById("mainUrl")
+          .value
+          .trim();
+
         if (!url) {
-          setStatus("Cole o link M3U / Xtream principal antes de enviar.", "err");
+          setStatus(
+            "Cole o link M3U / Xtream principal antes de enviar.",
+            "err"
+          );
+
           return;
         }
+
         payload.url = url;
       } else {
-        const host = document.getElementById("xtHost").value.trim();
-        const user = document.getElementById("xtUser").value.trim();
-        const pass = document.getElementById("xtPass").value.trim();
+        const host = document
+          .getElementById("xtHost")
+          .value
+          .trim();
+
+        const user = document
+          .getElementById("xtUser")
+          .value
+          .trim();
+
+        const pass = document
+          .getElementById("xtPass")
+          .value
+          .trim();
+
         if (!host || !user || !pass) {
-          setStatus("Preencha Servidor, Usuário e Senha do Xtream.", "err");
+          setStatus(
+            "Preencha Servidor, Usuário e Senha do Xtream.",
+            "err"
+          );
+
           return;
         }
+
         payload.host = host;
         payload.user = user;
         payload.pass = pass;
@@ -346,21 +633,78 @@
 
       const btn = document.getElementById("sendBtn");
       btn.disabled = true;
-      setStatus("Enviando lista para a TV...", "");
+
+      const endpoint =
+        "https://ntfy.sh/hitv-pair-" +
+        encodeURIComponent(code);
+
+      const body = JSON.stringify(payload);
+      let lastError = "";
 
       try {
-        const resp = await fetch("https://ntfy.sh/hitv-pair-" + encodeURIComponent(code), {
-          method: "POST",
-          headers: { "Content-Type": "text/plain; charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        if (resp.ok) {
-          setStatus("✓ Lista enviada com sucesso! Sua TV vai sincronizar em segundos.", "ok");
-        } else {
-          setStatus("Erro ao enviar (HTTP " + resp.status + "). Tente novamente.", "err");
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          const controller = new AbortController();
+
+          const timer = setTimeout(function() {
+            controller.abort();
+          }, 12000);
+
+          try {
+            if (attempt === 1) {
+              setStatus("Enviando lista para a TV...", "");
+            } else {
+              setStatus(
+                "Tentando novamente (" + attempt + "/3)...",
+                ""
+              );
+            }
+
+            const resp = await fetch(endpoint, {
+              method: "POST",
+              headers: {
+                "Content-Type": "text/plain;charset=UTF-8"
+              },
+              body: body,
+              cache: "no-store",
+              signal: controller.signal
+            });
+
+            if (resp.ok) {
+              setStatus(
+                "✓ Lista enviada com sucesso! Sua TV vai sincronizar em segundos.",
+                "ok"
+              );
+
+              return;
+            }
+
+            lastError = "HTTP " + resp.status;
+
+            // Erros 4xx normalmente não precisam de nova tentativa.
+            if (resp.status >= 400 && resp.status < 500) {
+              break;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              lastError = "tempo esgotado";
+            } else {
+              lastError = "bloqueio de rede/DNS";
+            }
+          } finally {
+            clearTimeout(timer);
+          }
+
+          await new Promise(function(resolve) {
+            setTimeout(resolve, 700);
+          });
         }
-      } catch (err) {
-        setStatus("Falha de conexão. Verifique a internet do celular.", "err");
+
+        setStatus(
+          "Não foi possível enviar (" +
+            lastError +
+            "). Confira o código da TV e tente novamente.",
+          "err"
+        );
       } finally {
         btn.disabled = false;
       }
